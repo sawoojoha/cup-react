@@ -1,0 +1,72 @@
+.watchVideo {
+    width: 80%; /* 비디오 요소의 최대 너비는 부모 요소의 너비에 맞춤 */
+    height: auto; /* 높이를 자동으로 조정하여 비율 유지 */
+    display: inline;
+   height: 700px;
+    width: 1300px;
+    object-fit: fill;
+    border-radius:11px;
+    margin-left:100px;
+    margin-top:30px;
+
+  }
+.watchVideoContainer{
+    margin:0;
+}
+.watchVideoTitle{
+  margin-top:100px;
+    margin:0;
+    margin-left:100px;
+}
+/*여기에 좋아요 버튼 구현 (귀찮아서)*/ 
+.likeButton{
+ font-size:40px;
+ left:1050px;   
+ position: relative;
+ top: -16px; /* 위로 30px 이동 */
+}
+/*여기는 조회수,좋아요 수 */
+.watchDetail{
+   position:relative;
+   display:inline
+}
+.comment{
+    border:1px solid black;
+    display:inline;
+    background-color:whitegray;
+    display:flex;
+    max-width:1400px;
+}
+.tagList{
+    background-color:white;
+    color:black;
+    display:flex;
+    height:60px;
+    align-items: center; /* 세로 중앙 정렬 */
+  position: fixed;
+  top: 71px;
+  width: 100%;
+  opacity: 0.97; /* 0은 완전히 투명, 1은 완전히 불투명 */
+  z-index: 9;
+  padding-bottom:10px;
+}
+.tag{
+       background-color:rgb(241,240,237);
+   color: black;
+   border-radius: 8px;
+   cursor:pointer;
+   z-index:10;
+   height:40px;
+   margin-left:40px;
+   text-align:center;
+   min-width:70px;
+   max-width:200px;
+   line-height:40px;
+   white-space: nowrap;          /* 텍스트를 한 줄로 표시 */
+   overflow: hidden;             /* 텍스트가 넘치면 숨김 */
+   text-overflow: ellipsis;      /* 넘친 텍스트를 '...'으로 대체 */
+   opacity:1;
+}
+.tagList .tag:first-child {
+  margin-left: 13%; /* 픽셀 대신 %로 반응형 간격 */
+}

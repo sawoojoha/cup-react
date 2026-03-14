@@ -1,13 +1,72 @@
-.videoContainer {
-  position: relative;
-  display: inline-block;
-  margin-left: 20px;
+.bigVideoContainer{
+  flex-grow: 1; /* 나머지 공간을 모두 차지하도록 설정 */
+  display: flex;
+  flex-wrap: wrap; /* 여러 줄로 정렬 */
+  justify-content: center; /* 가운데 정렬 */
+  margin-top:80px;
+      padding: 20px; /* 모든 방향 동일 */
+ justify-content: space-evenly; /* 아이템 사이와 양끝 모두 균등 간격 */
+ 
+}
+/* 화면이 더 작아지면 2개 */
+
+@media (max-width: 1230px) {
+  .bigVideoContainer {
+    width: 70%; /* 2개 */
+  }
+}
+@media (max-width: 990px) {
+  .bigVideoContainer {
+    width: 100%; /* 2개 */
+  }
 }
 
+
+.videoContainer {
+  width: calc(20%); /* 5개씩 균등 배치 */
+  position: relative;
+  display: inline-block;
+  z-index:3;
+  display: flex;
+  justify-content: center; /* 가로 가운데 */
+  align-items: center;     /* 세로 가운데 */
+  flex-direction: column;  /* 썸네일 아래에 텍스트 등 배치 시 */
+}
+/* 화면이 작아지면 4개 */
+@media (max-width: 1900px) {
+  .videoContainer {
+    width: 25%; /* 4개 */
+  }
+}
+
+/* 화면이 더 작아지면 3개 */
+@media (max-width: 1550px) {
+  .videoContainer {
+    width: 33.3333%; /* 3개 */
+  }
+}
+
+/* 화면이 더 작아지면 2개 */
+@media (max-width: 1230px) {
+  .videoContainer {
+    width: 50%; /* 2개 */
+  }
+}
+
+/* 화면이 모바일이면 1개 */
+@media (max-width: 990px) {
+  .videoContainer {
+    width: 100%; /* 1개 */
+    display:"flex";
+    justify-content:"center";
+    align-items:"center"
+  }
+
+}
 .thumbnailWrapper {
   position: relative;
-  width: 300px; /* 비디오와 썸네일의 폭 */
-  height: 200px; /* 비디오와 썸네일의 높이 */
+  width: 310px; /* 비디오와 썸네일의 폭 */
+  height: 170px; /* 비디오와 썸네일의 높이 */
   border-radius: 20px;
   overflow: hidden;
 }
@@ -93,7 +152,45 @@
   cursor: pointer;
 }
 .durationCover{
-  position:fixed;
-  z-index: 30;
-  color:white;
+  position: absolute; /* 절대 위치로 설정 */
+  bottom: 10px; /* 이미지 아래 10px */
+  right: 10px; /* 이미지 오른쪽 10px */
+  background-color: rgba(0, 0, 0, 0.5); /* 배경을 반투명하게 */
+  color: white; /* 텍스트 색상 */
+  padding: 5px; /* 내부 여백 */
+  font-size: 18px; /* 폰트 크기 */
+}
+.Idonknow {
+  display: flex; /* 요소들을 가로로 정렬 */
+  align-items: center; /* 이미지와 제목이 수직 중앙 정렬되도록 설정 */
+  gap: 10px; /* 이미지와 텍스트 사이 간격 */
+    flex: 1; /* 남은 공간을 차지하도록 설정 */
+  display: flex;
+  width: 310px;
+  top:10px;
+  position:relative
+}
+
+.homeUser {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex-shrink: 0; /* 이미지 크기 유지 */
+}
+
+
+.videoTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 최대 2줄로 제한 */
+  -webkit-box-orient: vertical;
+  line-height: 20px;
+  margin: 0;
+  color: black;
+}
+.videoDetail{
+  position:relative;
+  color:gray;
+  font-size:16px;
 }

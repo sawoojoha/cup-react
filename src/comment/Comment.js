@@ -1,21 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useRecoilState } from 'recoil';
 import { userState } from '../recoil/user';
-
+import { useSearchParams } from 'react-router-dom';
+import { backend_url } from '../utils';
 const Comment = () => {
     const [videos, setVideos] = useState([]);
     const [user] = useRecoilState(userState);
     const [comments, setComments] = useState([]);
     const [newComment, setNewComment] = useState('');
     const [editingComment, setEditingComment] = useState(null);
-    const videoId = 1;
+    const videoId = params.get("videoId");
+    const [isSubmitting, setIsSubmitting] = useState(true); // 제출 상태 관리
+    const [params] = useSearchParams();
 
     // 비디오 전체 가져오기
     useEffect(() => {
         const fetchData = async () => {
             if (user && user.userId) {
                 try {
-                    const response = await fetch(`http://localhost:8123/api/v1/video?userId=${user.userId}`);
+                    const response = await fetch(`${backend_url}/api/v1/video?userId=${user.userId}`);
                     const data = await response.json();
                     setVideos(data);
                     console.log(data);
@@ -31,7 +34,7 @@ const Comment = () => {
     // 댓글 가져오기
     const fetchComments = async () => {
         try {
-            const response = await fetch(`http://localhost:8123/api/articles/${videoId}/comments`);
+            const response = await fetch(`${backend_url}/api/articles/${videoId}/comments`);
             if (!response.ok) throw new Error('댓글 조회 실패');
             const data = await response.json();
             setComments(data);
@@ -52,7 +55,7 @@ const Comment = () => {
             return;
         }
         try {
-            const response = await fetch(`http://localhost:8123/api/articles/${videoId}/comments`, {
+            const response = await fetch(`${backend_url}/api/articles/${videoId}/comments`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -75,7 +78,7 @@ const Comment = () => {
         e.preventDefault();
         if (!editingComment) return;
         try {
-            const response = await fetch(`http://localhost:8123/api/articles/${videoId}/comments/${editingComment.id}`, {
+            const response = await fetch(`${backend_url}/api/articles/${videoId}/comments/${editingComment.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -96,7 +99,7 @@ const Comment = () => {
     // 댓글 삭제
     const handleDeleteComment = async (commentId) => {
         try {
-            const response = await fetch(`http://localhost:8123/api/articles/${videoId}/comments/${commentId}`, {
+            const response = await fetch(`${backend_url}/api/articles/${videoId}/comments/${commentId}`, {
                 method: 'DELETE',
             });
             if (!response.ok) throw new Error('댓글 삭제 실패');

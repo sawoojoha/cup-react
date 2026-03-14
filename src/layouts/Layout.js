@@ -1,9 +1,11 @@
 import React from 'react';
 import Header from './Header';
-const Layout = ({children}) => {
+const Layout = ({children,isMobile}) => {
+
+    console.log(isMobile)
     return (
         <>
-        <Header ></Header>
+       {isMobile ? <div>와</div> : <Header isMobile={isMobile} ></Header>}
         {children}
         </>
     );

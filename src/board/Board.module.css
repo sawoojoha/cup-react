@@ -1,0 +1,66 @@
+.container {
+   width: 1500px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .boardList {
+    display: flex;
+    flex-wrap: wrap; /* 줄바꿈 허용 */
+    gap: 20px; /* 카드 간의 간격 */
+    justify-content: start; /* 왼쪽 정렬 */
+  }
+  
+  .boardList h2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  ul {
+    display: flex; /* Flexbox로 설정하여 li가 가로로 정렬되도록 */
+    flex-wrap: wrap; /* 가로 공간이 부족하면 다음 줄로 이동 */
+    gap: 20px; /* li 간격 */
+    padding: 0;
+    margin: 0;
+    list-style: none; /* 기본 목록 스타일 제거 */
+  }
+  
+  .boardCard {
+    margin-left: 40px;
+    width: 100%;  /* 부모 너비에 맞게 100%로 설정 */
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height:80px;
+  }
+  .boardCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .boardLink {
+    text-decoration: none;
+    color: #343a40;
+    display: block;
+  }
+  
+  .boardLink h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    white-space: nowrap; /* 한 줄로 표시 */
+    overflow: hidden; /* 넘치는 텍스트 숨김 */
+    text-overflow: ellipsis; /* 말줄임 표시 */
+  }
+  
+  .boardLink p {
+    margin: 0;
+    color: #6c757d;
+    white-space: nowrap; /* 한 줄로 표시 */
+    overflow: hidden; /* 넘치는 텍스트 숨김 */
+    text-overflow: ellipsis; /* 말줄임 표시 */
+  }
+  

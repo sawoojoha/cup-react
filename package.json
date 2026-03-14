@@ -3,19 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@jwplayer/jwplayer-react": "^1.1.3",
+    "@react-oauth/google": "^0.12.1",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "assert": "^2.1.0",
     "axios": "^1.7.2",
+    "caniuse-lite": "^1.0.30001696",
     "crypto-browserify": "^3.12.0",
+    "daisyui": "^4.12.14",
+    "dashjs": "^4.7.4",
     "https-browserify": "^1.0.0",
     "iamport": "^0.3.4",
     "jquery": "^3.7.1",
     "jwplayer": "^1.0.3",
+    "jwt-decode": "^4.0.0",
     "net": "^1.0.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-loading-skeleton": "^3.5.0",
+    "react-responsive": "^10.0.1",
     "react-router-dom": "^6.22.1",
     "react-scripts": "5.0.1",
     "react-youtube": "^10.1.0",
@@ -25,6 +33,9 @@
     "stompjs": "^2.3.3",
     "stream-http": "^3.2.0",
     "util": "^0.12.5",
+    "videojs-preview-thumbnails": "^1.0.5",
+    "videojs-sprite-thumbnails": "^2.2.3",
+    "videojs-thumbnails": "^1.0.3",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -55,8 +66,9 @@
   },
   "devDependencies": {
     "@types/stompjs": "^2.3.9",
+    "@types/video.js": "^7.3.58",
     "gh-pages": "^6.1.1",
-    "video.js": "^8.10.0",
+    "video.js": "^8.21.0",
     "webpack": "^5.90.3",
     "webpack-cli": "^5.1.4"
   }

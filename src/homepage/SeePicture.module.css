@@ -1,0 +1,46 @@
+.pictureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.pictureCard {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.pictureCard:hover {
+  transform: scale(1.02);
+}
+
+.pictureImg {
+  width: 100%;
+  height: auto;          /* ✅ 비율 유지 */
+  display: block;
+  border-radius: 4px;
+}
+
+.pictureInfo {
+  padding: 8px 12px;
+}
+
+.pictureTitle {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pictureMeta {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
